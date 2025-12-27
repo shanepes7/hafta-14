@@ -1,0 +1,15 @@
+select musteri_kodu,SUM(sut_lt) As expr1
+From alinan_sut
+GROUP BY musteri_kodu;
+
+
+SELECT 
+sut_tutar,urun_tutar
+FROM alinan_sut
+INNER JOIN verilen_urun
+ON alinan_sut.musteri_kodu = verilen_urun.musteri_kodu;
+select alinan_sut.musteri_kodu,SUM(alinan_sut.sut_tutar),SUM(verilen_urun.urun_tutar)
+FROM alinan_sut INNER JOIN
+verilen_urun ON alinan_sut.musteri_kodu=verilen_urun.musteri_kodu
+GROUP BY alinan_sut.musteri_kodu
+ORDER BY alinan_sut.musteri_kodu DESC
